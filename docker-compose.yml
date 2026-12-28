@@ -1,0 +1,51 @@
+name: assistiq
+services:
+  db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_DB: assistiq_db
+      POSTGRES_PASSWORD: ${ADMIN_PASSWORD:?Run python deploy/setup.py first}
+      APP_PASSWORD: ${APP_PASSWORD:?Missing app password}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/database/init.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./deploy/role.sql:/docker-entrypoint-initdb.d/02-role.sql:ro
+      - ./backend/database/tickets.sql:/docker-entrypoint-initdb.d/03-tickets.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d assistiq_db"]
+      interval: 4s
+      timeout: 4s
+      retries: 20
+  api:
+    build:
+      context: .
+      dockerfile: deploy/api.Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: assistiq_db
+      DB_USER: assistiq_user
+      DB_PASSWORD: ${APP_PASSWORD:?Missing app password}
+      GROQ_API_KEY: ${GROQ_API_KEY:?Missing Groq key}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 5s
+      timeout: 6s
+      retries: 20
+  web:
+    build:
+      context: .
+      dockerfile: deploy/web.Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:5173:80"
+volumes:
+  pgdata:

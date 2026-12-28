@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+backend/.env
+deploy/.env
+node_modules/
+dist/
+vectorstore/
+.vscode/
+*.log
+.pytest_cache/

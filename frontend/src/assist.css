@@ -1,0 +1,39 @@
+.desk {
+  --bg:#f7f8ff; --panel:white; --ink:#1c2342; --soft:#59637d;
+  --line:#dce0ef; --accent:#5744da; --hover:#ecebff;
+  display:flex; height:100dvh; background:var(--bg); color:var(--ink);
+}
+.desk.night {
+  --bg:#0b1020; --panel:#12192c; --ink:#f3f5ff; --soft:#a5b1cc;
+  --line:#29324c; --accent:#ab9aff; --hover:#222a48; color-scheme:dark;
+}
+.desk aside {display:flex;flex-direction:column;gap:10px;width:252px;padding:22px 16px;background:var(--panel);border-right:1px solid var(--line)}
+.desk header {border-bottom:1px solid var(--line)}
+.desk button {display:flex;align-items:center;gap:10px;border-radius:11px;padding:10px;cursor:pointer;font-size:14px}
+.desk button:hover,.desk .active {background:var(--hover)}
+.desk button:disabled {opacity:.5;cursor:default}
+.desk button svg {width:19px;height:19px;flex-shrink:0}
+.desk .primary,.desk .logo {background:#6046e8;color:white;justify-content:center}
+.desk .primary:hover {background:#5038cd}
+.desk .logo {display:grid;place-items:center;width:38px;height:38px;border-radius:12px;font-size:14px}
+.desk .big {width:58px;height:58px;border-radius:18px;box-shadow:0 8px 32px #684cff44}
+.desk p {color:var(--soft)}
+.desk small {font-size:11px;letter-spacing:.1em;font-weight:600}
+.desk h1 span,.desk small,.desk .card svg {color:var(--accent)}
+.desk .wrap {width:min(720px,92%);margin-inline:auto}
+.desk .card,.desk .composer,.desk dialog {background:var(--panel);border:1px solid var(--line);border-radius:17px}
+.desk .card {display:block;text-align:left;padding:18px;font-weight:600}
+.desk .card:hover {border-color:var(--accent)}
+.desk .card p {margin-top:10px;font-weight:400}
+.desk .composer {padding:10px 10px 10px 16px;box-shadow:0 6px 26px #0001}
+.desk .composer:focus-within {border-color:var(--accent)}
+.desk input {outline:none}
+.desk .bubble {background:var(--hover);padding:12px 18px;border-radius:18px 18px 4px 18px;width:fit-content;max-width:85%;margin-left:auto}
+.desk dialog {margin:auto;color:var(--ink);padding:22px;width:min(420px,92%)}
+.desk dialog::backdrop {background:#02061cb3}
+.desk .shade {display:none}
+@media(max-width:799px){
+  .desk aside {position:fixed;inset:0 auto 0 0;z-index:3;max-width:90%}
+  .desk .shade,.desk .shade:hover {display:block;position:fixed;inset:0;background:#02061c99;z-index:2}
+  .desk .card {padding:12px}
+}

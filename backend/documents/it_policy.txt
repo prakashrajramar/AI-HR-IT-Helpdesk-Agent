@@ -1,0 +1,54 @@
+ASSISTIQ TECHNOLOGIES
+INFORMATION TECHNOLOGY POLICY
+Version 1.0
+
+Section 1: Password Policy
+Employee passwords must contain at least 14 characters.
+Passwords must never be shared with other employees.
+Employees must use unique passwords.
+
+Section 2: Password Reset
+Employees can reset their passwords through the
+company's self-service password reset portal.
+Identity verification through registered MFA is required.
+If unsuccessful, employees must contact IT support.
+
+Section 3: VPN Access
+Employees working remotely must use the company-approved
+VPN to access internal resources.
+VPN access requires multi-factor authentication.
+
+Section 4: Laptop Issues
+Employees experiencing laptop hardware or software
+issues must create an IT support ticket.
+The IT department will provide an initial response
+within 24 hours.
+
+Section 5: Software Installation
+Employees must obtain approval from the IT department
+before installing third-party software.
+Unauthorized software installation is prohibited.
+
+Section 6: Email Security
+Employees must report suspicious emails to
+security@example.com.
+Employees must avoid opening suspicious attachments.
+
+Section 7: Data Protection
+Confidential company information must only be stored
+in approved company storage systems.
+Personal cloud storage is prohibited for company data.
+
+Section 8: Lost Devices
+Lost or stolen company devices must be reported
+to the IT department immediately.
+
+Section 9: Internet Usage
+Company internet resources must be used for
+authorized business purposes.
+
+Section 10: IT Support
+IT support operates Monday to Friday,
+8:00 AM to 8:00 PM.
+Employees can contact support@example.com
+or create a support ticket.
